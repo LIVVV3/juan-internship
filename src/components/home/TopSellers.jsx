@@ -1,16 +1,16 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Skeleton from "../UI/Skeleton";
- 
+
 const TopSellers = () => {
   const [sellers, setSellers] = useState([]);
   const [loading, setLoading] = useState(true);
- 
+
   useEffect(() => {
     async function fetchSellers() {
       try {
         const response = await fetch(
-          "https://us-central1-nft-cloud-functions.cloudfunctions.net/topSellers"
+          "https://us-central1-nft-cloud-functions.cloudfunctions.net/topSellers",
         );
         const data = await response.json();
         setSellers(data);
@@ -22,10 +22,11 @@ const TopSellers = () => {
     }
     fetchSellers();
   }, []);
- 
+
   return (
     <section id="section-popular" className="pb-5">
-      <div className="container">
+      <div className="container" data-aos="fade-up">
+        {" "}
         <div className="row">
           <div className="col-lg-12">
             <div className="text-center">
@@ -39,7 +40,11 @@ const TopSellers = () => {
                 ? new Array(12).fill(0).map((_, index) => (
                     <li key={index}>
                       <div className="author_list_pp">
-                        <Skeleton width="50px" height="50px" borderRadius="50%" />
+                        <Skeleton
+                          width="50px"
+                          height="50px"
+                          borderRadius="50%"
+                        />
                       </div>
                       <div className="author_list_info">
                         <Skeleton width="100px" height="20px" />
@@ -76,6 +81,5 @@ const TopSellers = () => {
     </section>
   );
 };
- 
+
 export default TopSellers;
- 
